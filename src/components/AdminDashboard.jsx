@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { RefreshCw, CheckCheck, Lock } from 'lucide-react';
+import { getBackendUrl } from '../utils/config';
 
 export default function AdminDashboard({ onClose }) {
   const [authed, setAuthed] = useState(false);
@@ -22,14 +23,14 @@ export default function AdminDashboard({ onClose }) {
   const fetchReports = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/reports');
+      const res = await fetch(`${getBackendUrl()}/api/reports`);
       if (res.ok) setReports(await res.json());
     } catch { setError('Could not load reports.'); }
     finally { setLoading(false); }
   };
 
   const dismiss = async (id) => {
-    await fetch(`/api/reports/${id}`, { method: 'DELETE' });
+    await fetch(`${getBackendUrl()}/api/reports/${id}`, { method: 'DELETE' });
     setReports(prev => prev.filter(r => r._id !== id));
   };
 

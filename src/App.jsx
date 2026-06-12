@@ -6,6 +6,7 @@ import ChatRoom from './components/ChatRoom';
 import Settings from './components/Settings';
 import AdminDashboard from './components/AdminDashboard';
 import { Settings as SettingsIcon, LogOut, Sun, Moon } from 'lucide-react';
+import { getBackendUrl } from './utils/config';
 
 export default function App() {
   const [page, setPage] = useState('landing');
@@ -72,8 +73,7 @@ export default function App() {
   };
 
   const handleEnterApp = (nickname, initialStatus) => {
-    const host = window.location.hostname;
-    const socketUrl = `${window.location.protocol}//${host}:5001`;
+    const socketUrl = getBackendUrl();
     const newSocket = io(socketUrl, { transports: ['websocket', 'polling'] });
 
     newSocket.on('connect', () => {
