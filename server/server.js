@@ -11,15 +11,24 @@ dotenv.config();
 
 const app = express();
 const httpServer = createServer(app);
+
+// Enable dynamic CORS origin with support for Vercel deployment URL
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
+
 const io = new Server(httpServer, {
   cors: {
-    origin: '*', // Allow all origins for dev
-    methods: ['GET', 'POST', 'DELETE']
+    origin: FRONTEND_URL,
+    methods: ['GET', 'POST', 'DELETE'],
+    credentials: true
   }
 });
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: FRONTEND_URL,
+  methods: ['GET', 'POST', 'DELETE'],
+  credentials: true
+}));
 app.use(express.json());
 
 // MongoDB Connection
